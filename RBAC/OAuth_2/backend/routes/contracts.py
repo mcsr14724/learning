@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Security
-
 from backend.dependencies.authorization import get_current_user
 
 router = APIRouter(
