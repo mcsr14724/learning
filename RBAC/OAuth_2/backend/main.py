@@ -15,28 +15,28 @@ def initialize_users():
 
     demo_users = [
         user(
-            username="admin",
+            user_id="admin",
             full_name="Admin user",
             email="admin@example.com",
             hashed_password=hash_password("admin123"),
             role="admin",
         ),
         user(
-            username="manager",
+            user_id="manager",
             full_name="Contract Manager",
             email="manager@example.com",
             hashed_password=hash_password("manager123"),
             role="contract_manager",
         ),
         user(
-            username="reviewer",
+            user_id="reviewer",
             full_name="Reviewer user",
             email="reviewer@example.com",
             hashed_password=hash_password("reviewer123"),
             role="reviewer",
         ),
         user(
-            username="viewer",
+            user_id="viewer",
             full_name="Viewer user",
             email="viewer@example.com",
             hashed_password=hash_password("viewer123"),
@@ -45,7 +45,7 @@ def initialize_users():
     ]
 
     for active_user in demo_users:
-        user_db[active_user.username] = active_user
+        user_db[active_user.user_id] = active_user
 
 initialize_users()
 
