@@ -44,8 +44,8 @@ def initialize_users():
         ),
     ]
 
-    for user in demo_users:
-        user_db[user.username] = user
+    for active_user in demo_users:
+        user_db[active_user.username] = active_user
 
 initialize_users()
 
