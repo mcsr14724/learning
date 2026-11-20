@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from backend.routes import auth, contracts
-from backend.models.user import user, USERS_DB
+from backend.models.user import user, user_db
 from backend.core.security import hash_password
 
 app = FastAPI(
@@ -45,7 +45,7 @@ def initialize_users():
     ]
 
     for user in demo_users:
-        USERS_DB[user.username] = user
+        user_db[user.username] = user
 
 initialize_users()
 
