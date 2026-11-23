@@ -6,6 +6,7 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     user_id: str | None = None
+    role: str | None = None
     scopes: list[str] = []
 
 class UserResponse(BaseModel):

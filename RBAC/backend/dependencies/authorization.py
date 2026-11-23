@@ -70,12 +70,15 @@ async def get_current_user(
         raise credentials_exception
 
     # 5. Verify required scopes
-    for scope in security_scopes.scopes:
-        if scope not in token_scopes:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Not enough permissions: {scope}",
-            )
-
+    if not all(
+        scope in token_scopes
+        for scope in security_scopes.scopes
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions",
+            headers={"WWW-Authenticate": authenticate_value},
+        )
+    
     # 6. Return authenticated user
     return user

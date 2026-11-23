@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Security
 from fastapi.security import OAuth2PasswordRequestForm
-
+from typing import Annotated
 from backend.models.user import get_user, get_user_permissions
 from backend.core.security import (
     verify_password,
@@ -18,7 +18,7 @@ router = APIRouter(
 
 @router.post("/token", response_model=Token)
 async def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
+    form_data = Annotated[OAuth2PasswordRequestForm, Depends()]
 ):
 
     # 1. Find user
@@ -46,6 +46,7 @@ async def login(
     access_token = create_access_token(
         data={
             "sub": user.user_id,
+            "role":user.role,
             "scopes": permissions,
         }
     )
