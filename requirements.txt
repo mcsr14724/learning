@@ -11,3 +11,4 @@ azure-storage-queue
 pyjwt
 pwdlib[argon2]
 python-dotenv
+openai
