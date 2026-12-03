@@ -13,5 +13,6 @@ pwdlib[argon2]
 python-dotenv
 openai
 langchain_openai
-anthropic
+anthropic[mcp]
 litellm[proxy]
+mcp[cli]
