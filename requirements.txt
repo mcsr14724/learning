@@ -16,3 +16,4 @@ langchain_openai
 anthropic[mcp]
 litellm[proxy]
 mcp[cli]
+claude-agent-sdk
